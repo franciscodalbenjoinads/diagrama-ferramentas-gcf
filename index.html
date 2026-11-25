@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferramentas Guia do Carro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: apresentação curta para o gestor, tom de relatório
+   IDEA painel de instrumentos: fontes entram, ferramentas medem, blog mostra
+   PICTURE diagrama de fluxo dados -> ferramentas -> blog, com o núcleo do plugin como base
+   COLOUR alumínio, preto, um laranja de ponteiro para a primeira entrega
+   TYPE Geist 500 + Geist
+   LAYOUT título e números no topo, diagrama largo, depois a ordem das fases; no celular o diagrama rola de lado */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#e9eaec);--panel:light-dark(#ffffff,#1d1f22);--muted:light-dark(#5b5e64,#a3a6ad);--line:light-dark(#c9cbcf,#3a3d42);--acc:#ff4f00}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;font-weight:600;margin:0 0 6px}
+.lead{max-width:62ch;margin:0;color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:24px;max-width:760px}
+.fg{border-top:2px solid var(--ink);padding-top:8px}
+.fg b{display:block;font-size:clamp(30px,4vw,40px);line-height:1;font-weight:600;white-space:nowrap}
+.fg span{font-size:14px;color:var(--muted)}
+.fg.a{border-color:var(--acc)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 16px 8px}
+.scroll{overflow-x:auto}
+#d{display:block}
+#d text{font-family:Geist,system-ui,sans-serif;fill:var(--ink)}
+#d .m{fill:var(--muted)}
+#d .bx{fill:var(--panel);stroke:var(--line)}
+#d .e{fill:none;stroke:var(--line);stroke-width:1.5;transition:stroke .2s ease-out,opacity .2s ease-out}
+#d.dim .e{opacity:.25}
+#d.dim .e.on{opacity:1;stroke:var(--acc);stroke-width:2}
+#d.dim [data-k]{opacity:.45;transition:opacity .2s ease-out}
+#d.dim [data-k].on{opacity:1}
+#d [data-k]{cursor:default}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--muted);margin:10px 0 0}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;border:1.5px solid var(--ink)}
+.key i.a{background:var(--acc);border-color:var(--acc)}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+table{border-collapse:collapse;width:100%;margin-top:16px}
+th,td{text-align:left;vertical-align:top;padding:12px 12px 12px 0;border-top:1px solid var(--line)}
+th{font-size:14px;font-weight:500;color:var(--muted);border-top:2px solid var(--ink)}
+td.n{font-size:28px;font-weight:600;line-height:1;width:3ch;font-variant-numeric:tabular-nums}
+tr.a td.n{color:var(--acc)}
+td.g{color:var(--muted);font-size:15px}
+.end{margin-top:20px;padding-top:12px;border-top:2px solid var(--ink);max-width:70ch}
+@media(prefers-reduced-motion:reduce){#d .e,#d [data-k]{transition:none}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px 8px 0}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:auto 1fr;padding-block:10px;border-top:1px solid var(--line)}.stack td{border:0;padding:2px 8px 2px 0}.stack td.n{grid-row:span 2}.stack td.g::before{content:"Portão: "}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<h1>10 ferramentas automotivas para o Guia do Carro Fácil</h1>
+<p class="lead">Um plugin WordPress único, em que cada ferramenta liga, desliga e se configura pelo admin e segue o visual do tema do blog. O objetivo é dar ao site conteúdo próprio e útil, o que faltou na reprovação do Google Ad Manager.</p>
+<div class="figs">
+<div class="fg"><b>10</b><span>ferramentas</span></div>
+<div class="fg a"><b>5</b><span>nas duas primeiras fases</span></div>
+<div class="fg"><b>8</b><span>fases de entrega</span></div>
+<div class="fg"><b>7</b><span>fontes de dados</span></div>
+</div>
+</div>
+</header>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<div class="panel">
+<div class="scroll" id="sw"><svg id="d" role="img" aria-label="Fontes de dados alimentam as 10 ferramentas, que são publicadas no hub, dentro dos posts e em páginas por modelo; o núcleo do plugin sustenta todas."></svg></div>
+</div>
+<div class="key"><span><i class="a"></i>Primeira entrega (fases 1 e 2)</span><span><i></i>Fases seguintes; o número é a fase</span><span>Passe o mouse numa ferramenta ou fonte para ver as ligações</span></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Ordem de entrega</h2>
+<p class="lead">Primeiro vêm as ferramentas que dependem de pouco ou nenhum dado externo. Cada fase só começa depois de passar pelo portão, uma checagem que evita trabalho perdido.</p>
+<table class="stack">
+<thead><tr><th>Fase</th><th>O que entra no blog</th><th>Portão antes de começar</th></tr></thead>
+<tbody id="tb"></tbody>
+</table>
+<p class="end">Pedido de nova análise ao Ad Manager: depois de 2 a 3 meses com as ferramentas no ar e o tráfego subindo, junto com a revisão dos posts antigos.</p>
+</div>
+</section>
+
+<script>
+{
+const src=[
+{id:'anp',t:'ANP',s:'preço semanal dos combustíveis'},
+{id:'inm',t:'Inmetro',s:'consumo de cada modelo'},
+{id:'man',t:'Manuais dos carros',s:'revisões, peças, especificações'},
+{id:'fipe',t:'Tabela FIPE',s:'valor do carro'},
+{id:'rota',t:'Rotas e pedágios',s:'mapa, ANTT e ARTESP'},
+{id:'afi',t:'Lojas afiliadas',s:'produtos e preços'},
+{id:'calc',t:'Só cálculo',s:'sem dado externo'}];
+const tools=[
+{id:'comb',t:'Calculadora de combustível',f:1,s:['anp','inm']},
+{id:'check',t:'Checklist de carro usado',f:2,s:['calc']},
+{id:'pneu',t:'Medida de pneu',f:2,s:['calc']},
+{id:'fin',t:'Simulador de financiamento',f:2,s:['calc']},
+{id:'dil',t:'Diluição de produtos',f:2,s:['calc']},
+{id:'rev',t:'Plano de revisão',f:3,s:['man']},
+{id:'cus',t:'Custo de manutenção',f:4,s:['anp','inm','man','fipe']},
+{id:'via',t:'Custo de viagem',f:5,s:['anp','inm','rota']},
+{id:'cmp',t:'Comparador automotivo',f:6,s:['man','afi']},
+{id:'his',t:'Histórico de preços',f:7,s:['afi']}];
+const outs=[
+{t:'Hub /ferramentas/',s:'todas as ativas'},
+{t:'Dentro dos posts',s:'bloco de ferramenta'},
+{t:'Páginas por modelo',s:'revisão, peças, comparar'}];
+const core=[
+['Liga e desliga','cada ferramenta'],
+['Configurável','textos, padrões, dados'],
+['Segue o tema','cores, fonte, botões'],
+['Animação discreta','só no resultado']];
+const phases=[
+[0,'Base do plugin: liga/desliga, configurações, visual do tema e animações','—'],
+[1,'Calculadora de combustível e hub de ferramentas','—'],
+[2,'Checklist de carro usado, medida de pneu, simulador de financiamento e diluição','Itens do checklist revisados'],
+[3,'Plano de revisão dos 20 a 30 carros mais vendidos','Manuais dos modelos em mãos'],
+[4,'Custo de manutenção, anual e completo','Fonte da tabela FIPE confirmada'],
+[5,'Custo de viagem com pedágio','Serviço de rotas e base de praças definidos'],
+[6,'Comparador automotivo: carros, peças e produtos','Especificações dos modelos levantadas'],
+[7,'Histórico de preços','Termos dos programas de afiliado permitem']];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('tb').innerHTML=phases.map(p=>`<tr class="${p[0]>=1&&p[0]<=2?'a':''}"><td class="n">${p[0]}</td><td>${esc(p[1])}</td><td class="g">${esc(p[2])}</td></tr>`).join('');
+
+const s=document.getElementById('d');
+const sw=document.getElementById('sw');
+const draw=()=>{
+const W=Math.max(sw.clientWidth,820);
+const pad=4,top=44,rowH=40,bh=30,T=tools.length*rowH-(rowH-bh);
+const sx=pad,sW=Math.round(W*0.24),tx=Math.round(W*0.35),tW=Math.round(W*0.29),ox=Math.round(W*0.76),oW=W-ox-pad;
+const sh=44,sg=(T-src.length*sh)/(src.length-1);
+const sy={};src.forEach((d,j)=>sy[d.id]=top+j*(sh+sg));
+const coreY=top+T+40,coreH=78,H=coreY+coreH+pad;
+let o='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>';
+o+=`<text class="m" x="${sx}" y="22" font-size="13">Fontes de dados</text><text class="m" x="${tx}" y="22" font-size="13">Ferramentas</text><text class="m" x="${ox}" y="22" font-size="13">Onde aparecem no blog</text>`;
+tools.forEach((d,i)=>{const y=top+i*rowH+bh/2;d.s.forEach(k=>{const y0=sy[k]+sh/2,x0=sx+sW,x1=tx,mx=(x0+x1)/2;o+=`<path class="e" data-s="${k}" data-t="${d.id}" d="M${x0} ${y0}C${mx} ${y0} ${mx} ${y} ${x1} ${y}"/>`})});
+src.forEach(d=>{const y=sy[d.id];o+=`<g data-k="${d.id}"><rect class="bx" x="${sx+.5}" y="${y+.5}" width="${sW-1}" height="${sh-1}" rx="5"/><text x="${sx+12}" y="${y+19}" font-size="14" font-weight="500">${esc(d.t)}</text><text class="m" x="${sx+12}" y="${y+35}" font-size="12">${esc(d.s)}</text></g>`});
+tools.forEach((d,i)=>{const y=top+i*rowH,a=d.f<=2;o+=`<g data-k="${d.id}"><rect class="bx" x="${tx+.5}" y="${y+.5}" width="${tW-1}" height="${bh-1}" rx="5"/><circle cx="${tx+16}" cy="${y+bh/2}" r="10" fill="${a?'#ff4f00':'none'}" stroke="${a?'#ff4f00':'currentColor'}" stroke-width="1.5"/><text x="${tx+16}" y="${y+bh/2+4.5}" font-size="12" font-weight="600" text-anchor="middle" style="fill:${a?'#fff':'var(--ink)'}">${d.f}</text><text x="${tx+34}" y="${y+bh/2+5}" font-size="14" font-weight="500">${esc(d.t)}</text></g>`});
+const bx=tx+tW+18,by0=top+bh/2,by1=top+T-bh/2,bm=(by0+by1)/2;
+o+=`<path d="M${tx+tW} ${by0}H${bx}V${by1}H${tx+tW}" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--ink)"/>`;
+const ob=52,og=26,oy0=top+(T-(outs.length*ob+(outs.length-1)*og))/2;
+o+=`<text class="m" x="${bx+10}" y="${oy0-14}" font-size="12">publicadas em</text>`;
+outs.forEach((d,i)=>{const y=oy0+i*(ob+og);o+=`<path d="M${bx} ${bm}C${(bx+ox)/2} ${bm} ${(bx+ox)/2} ${y+ob/2} ${ox-4} ${y+ob/2}" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)" style="color:var(--ink)"/><rect class="bx" x="${ox+.5}" y="${y+.5}" width="${oW-1}" height="${ob-1}" rx="5"/><text x="${ox+12}" y="${y+21}" font-size="14" font-weight="500">${esc(d.t)}</text><text class="m" x="${ox+12}" y="${y+39}" font-size="12">${esc(d.s)}</text>`});
+o+=`<path d="M${tx+tW/2} ${coreY}V${top+T+6}" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)" style="color:var(--ink)"/><text class="m" x="${tx+tW/2+10}" y="${top+T+27}" font-size="12">base de todas as ferramentas</text>`;
+o+=`<rect x="${sx+.5}" y="${coreY+.5}" width="${W-2*pad-1}" height="${coreH-1}" rx="5" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink)"/><text x="${sx+16}" y="${coreY+34}" font-size="16" font-weight="600">Núcleo do plugin</text><text class="m" x="${sx+16}" y="${coreY+54}" font-size="12">um plugin, módulos independentes</text>`;
+const cx0=sx+Math.max(200,sW+16),cw=(W-pad-cx0)/core.length;
+core.forEach((c,i)=>{const x=cx0+i*cw;o+=`<line x1="${x}" y1="${coreY+16}" x2="${x}" y2="${coreY+coreH-16}" stroke="var(--line)"/><text x="${x+12}" y="${coreY+34}" font-size="14" font-weight="500">${esc(c[0])}</text><text class="m" x="${x+12}" y="${coreY+54}" font-size="12">${esc(c[1])}</text>`});
+s.setAttribute('width',W);s.setAttribute('height',H);s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.color='var(--ink)';
+s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(sw);
+const clear=()=>{s.classList.remove('dim');s.querySelectorAll('.on').forEach(e=>e.classList.remove('on'))};
+s.addEventListener('pointerover',ev=>{const g=ev.target.closest('[data-k]');clear();if(!g)return;const k=g.dataset.k;s.classList.add('dim');g.classList.add('on');s.querySelectorAll(`.e[data-s="${k}"],.e[data-t="${k}"]`).forEach(e=>{e.classList.add('on');const other=e.dataset.s===k?e.dataset.t:e.dataset.s;const og=s.querySelector(`[data-k="${other}"]`);if(og)og.classList.add('on')})});
+s.addEventListener('pointerleave',clear);
+}
+</script>
+</body>
+</html>
